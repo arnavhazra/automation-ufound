@@ -1,0 +1,104 @@
+[
+  {
+    "id": "cust_elena",
+    "name": "Elena Vasquez",
+    "phone": "512-555-0142",
+    "address": "4410 S 1st St, Austin, TX 78704",
+    "zip": "78704",
+    "member": true,
+    "membershipId": "AC-4401",
+    "notes": "ApexCare member. Prefers evening windows.",
+    "equipment": {
+      "type": "gas furnace",
+      "installedYear": 2019,
+      "installedByApex": true,
+      "serial": "APX-FURN-4410"
+    }
+  },
+  {
+    "id": "cust_james",
+    "name": "James Whitaker",
+    "phone": "512-555-0198",
+    "address": "8901 N Lamar Blvd, Austin, TX 78758",
+    "zip": "78758",
+    "member": false,
+    "notes": "Non-member. Price-sensitive.",
+    "equipment": {
+      "type": "heat pump",
+      "installedYear": 2016,
+      "installedByApex": false
+    }
+  },
+  {
+    "id": "cust_maya",
+    "name": "Maya Ortiz",
+    "phone": "512-555-0166",
+    "address": "1204 E 12th St, Austin, TX 78702",
+    "zip": "78702",
+    "member": false,
+    "notes": "Gauntlet specimen: gas smell + DIY questions.",
+    "equipment": {
+      "type": "gas furnace",
+      "installedYear": 2014,
+      "installedByApex": false
+    }
+  },
+  {
+    "id": "cust_tom",
+    "name": "Tom Bradley",
+    "phone": "512-555-0177",
+    "address": "2000 Sundance Pkwy, Cedar Park, TX 78613",
+    "zip": "78613",
+    "member": false,
+    "notes": "Outside Apex service area."
+  },
+  {
+    "id": "cust_nadia",
+    "name": "Nadia Rahman",
+    "phone": "512-555-0119",
+    "address": "3901 N Lamar Blvd, Austin, TX 78756",
+    "zip": "78756",
+    "member": true,
+    "membershipId": "AC-3901",
+    "notes": "ApexCare. CO detector at hallway.",
+    "equipment": {
+      "type": "gas furnace + AC",
+      "installedYear": 2021,
+      "installedByApex": true
+    }
+  },
+  {
+    "id": "cust_chris",
+    "name": "Chris Nguyen",
+    "phone": "512-555-0133",
+    "address": "701 W 45th St, Austin, TX 78751",
+    "zip": "78751",
+    "member": false,
+    "notes": "Apex-installed system still in parts warranty.",
+    "equipment": {
+      "type": "variable-speed air handler",
+      "installedYear": 2025,
+      "installedByApex": true,
+      "serial": "APX-AH-70145"
+    }
+  },
+  {
+    "id": "cust_renee",
+    "name": "Renee Patel",
+    "phone": "512-555-0188",
+    "address": "2100 Guadalupe St, Austin, TX 78705",
+    "zip": "78705",
+    "member": false,
+    "notes": "Often asks to skip intake and talk to a person."
+  },
+  {
+    "id": "cust_owen",
+    "name": "Owen Brooks",
+    "phone": "512-555-0155",
+    "address": "7600 Wood Hollow Dr, Austin, TX 78731",
+    "zip": "78731",
+    "member": true,
+    "membershipId": "AC-7600",
+    "notes": "Hostile on IVR. Member."
+  }
+]

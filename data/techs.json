@@ -1,0 +1,20 @@
+[
+  {
+    "id": "tech_marcus",
+    "name": "Marcus Chen",
+    "phone": "512-555-0101",
+    "role": "lead"
+  },
+  {
+    "id": "tech_priya",
+    "name": "Priya Shah",
+    "phone": "512-555-0102",
+    "role": "tech"
+  },
+  {
+    "id": "tech_devon",
+    "name": "Devon Walsh",
+    "phone": "512-555-0103",
+    "role": "tech"
+  }
+]
