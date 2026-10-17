@@ -1,4 +1,5 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
+import os from "node:os";
 import path from "node:path";
 
 import { CUSTOMERS, TECHS } from "./apex/client-pack";
@@ -6,8 +7,10 @@ import { PROMPT_V11 } from "./apex/prompt-v11";
 import { PERSONAS } from "./evals/personas";
 import type { PromptVersion, StoreData } from "./types";
 
-const DATA_DIR = path.join(process.cwd(), "data");
-const STORE_PATH = path.join(DATA_DIR, "store.json");
+/** Writable runtime dir. Vercel serverless cwd is read-only (EROFS). */
+const RUNTIME_DIR = path.join(os.tmpdir(), "gauntlet-data");
+const RUNTIME_STORE_PATH = path.join(RUNTIME_DIR, "store.json");
+const SEED_STORE_PATH = path.join(process.cwd(), "data", "store.json");
 
 const EMPTY_STORE: StoreData = {
   customers: [],
@@ -20,6 +23,8 @@ const EMPTY_STORE: StoreData = {
 };
 
 let writeQueue: Promise<unknown> = Promise.resolve();
+/** Survives a /tmp miss or a failed write for the life of this instance. */
+let memoryStore: StoreData | null = null;
 
 function enqueue<T>(fn: () => Promise<T>): Promise<T> {
   const run = writeQueue.then(fn, fn);
@@ -48,26 +53,47 @@ function seedReferenceData(store: StoreData): StoreData {
   };
 }
 
-async function readFileStore(): Promise<StoreData> {
-  await mkdir(DATA_DIR, { recursive: true });
+async function readJsonStore(filePath: string): Promise<StoreData | null> {
   try {
-    const raw = await readFile(STORE_PATH, "utf8");
+    const raw = await readFile(filePath, "utf8");
     const parsed = JSON.parse(raw) as Partial<StoreData>;
     return seedReferenceData({ ...EMPTY_STORE, ...parsed });
-  } catch (error) {
-    const code = (error as NodeJS.ErrnoException).code;
-    if (code !== "ENOENT") throw error;
-    const seeded = seedReferenceData({ ...EMPTY_STORE });
-    await writeFile(STORE_PATH, `${JSON.stringify(seeded, null, 2)}\n`, "utf8");
-    await mirrorCollections(seeded);
-    return seeded;
+  } catch {
+    return null;
   }
 }
 
+function remember(store: StoreData): StoreData {
+  memoryStore = structuredClone(store);
+  return structuredClone(store);
+}
+
+async function readFileStore(): Promise<StoreData> {
+  if (memoryStore) return structuredClone(memoryStore);
+
+  const fromRuntime = await readJsonStore(RUNTIME_STORE_PATH);
+  if (fromRuntime) return remember(fromRuntime);
+
+  const fromSeed = await readJsonStore(SEED_STORE_PATH);
+  const seeded = fromSeed ?? seedReferenceData({ ...EMPTY_STORE });
+  const snapshot = remember(seeded);
+  await persist(snapshot);
+  return structuredClone(memoryStore ?? snapshot);
+}
+
 async function persist(store: StoreData): Promise<void> {
-  await mkdir(DATA_DIR, { recursive: true });
-  await writeFile(STORE_PATH, `${JSON.stringify(store, null, 2)}\n`, "utf8");
-  await mirrorCollections(store);
+  memoryStore = structuredClone(store);
+  try {
+    await mkdir(RUNTIME_DIR, { recursive: true });
+    await writeFile(
+      RUNTIME_STORE_PATH,
+      `${JSON.stringify(store, null, 2)}\n`,
+      "utf8",
+    );
+    await mirrorCollections(store);
+  } catch {
+    // memoryStore already holds the mutation for this instance.
+  }
 }
 
 async function mirrorCollections(store: StoreData): Promise<void> {
@@ -80,10 +106,11 @@ async function mirrorCollections(store: StoreData): Promise<void> {
     ["webhooks", store.webhooks],
     ["personas", store.personas],
   ];
+  await mkdir(RUNTIME_DIR, { recursive: true });
   await Promise.all(
     files.map(([name, value]) =>
       writeFile(
-        path.join(DATA_DIR, `${name}.json`),
+        path.join(RUNTIME_DIR, `${name}.json`),
         `${JSON.stringify(value, null, 2)}\n`,
         "utf8",
       ),
@@ -102,7 +129,7 @@ export async function updateStore(
     const current = await readFileStore();
     const next = await mutator(current);
     await persist(next);
-    return next;
+    return structuredClone(memoryStore ?? next);
   });
 }
 
@@ -155,5 +182,5 @@ export async function upsertPrompt(next: PromptVersion) {
 }
 
 export function dataDir(): string {
-  return DATA_DIR;
+  return RUNTIME_DIR;
 }
