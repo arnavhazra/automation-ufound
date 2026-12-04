@@ -6,6 +6,8 @@ It is not another HVAC receptionist demo. The specimen agent (Apex Comfort, Aust
 
 Repo: [github.com/arnavhazra/automation-ufound](https://github.com/arnavhazra/automation-ufound)
 
+![Gauntlet Voice Lab](docs/assets/hero.png)
+
 ---
 
 ## Why this exists
@@ -47,7 +49,7 @@ Open [http://localhost:3000](http://localhost:3000).
 | `npm run build` / `npm start` | Production build |
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm run lint` | ESLint |
-| `npm run eval:check` | Fixture v11/v12 + **live** active prompt + tool smokes. **Clears jobs, calls, and webhooks.** |
+| `npm run eval:check` | Checked-in v11/v12 scenarios + **live** active prompt + tool smokes. **Clears jobs, calls, and webhooks.** |
 
 No `.env` is required for the recording path.
 

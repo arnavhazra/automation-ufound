@@ -8,7 +8,10 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "eval:check": "tsx src/scripts/eval-check.ts"
+    "eval:check": "tsx src/scripts/eval-check.ts",
+    "test": "tsx src/scripts/eval-check.ts",
+    "eval": "tsx src/scripts/eval-check.ts",
+    "smoke": "node scripts/smoke.mjs"
   },
   "dependencies": {
     "ai": "^7.0.93",
@@ -16,10 +19,10 @@
     "clsx": "^2.1.1",
     "cn": "^0.2.5",
     "lucide-react": "^0.542.0",
-    "next": "16.3.4",
+    "next": "^16.5.0",
     "radix-ui": "^1.6.7",
-    "react": "19.2.8",
-    "react-dom": "19.2.8",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "tailwind-merge": "^3.3.1",
     "zod": "^4.1.5"
   },
@@ -29,7 +32,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.3.4",
+    "eslint-config-next": "^16.5.0",
     "tailwindcss": "^4",
     "tsx": "^4.23.13",
     "typescript": "^5"
